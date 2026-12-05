@@ -1,0 +1,24 @@
+*.iml
+.gradle/
+local.properties
+.idea/
+.DS_Store
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Ключи подписи и API: никогда не публиковать
+*.jks
+*.keystore
+keystore.properties
+Ключ*.txt
+
+# Готовые сборки: место им в релизах, а не в истории git
+*.apk
+*.aab
+*.apks
+*.idsig
+
+# Локальные настройки IDE и сборки
+.kotlin/

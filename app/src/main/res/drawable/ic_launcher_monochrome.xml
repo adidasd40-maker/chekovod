@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Монохромный слой для тематических иконок Android 13+.
+  Лаунчер перекрашивает его в цвет обоев, поэтому здесь только форма: чек,
+  камера и три столбика — читается даже в один цвет.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Чек -->
+    <path
+        android:pathData="M37,26 H71 A5,5 0 0 1 76,31 V72 H37 A5,5 0 0 1 32,67 V31 A5,5 0 0 1 37,26 Z"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M32,72 L38,78 L44,72 L50,78 L56,72 L62,78 L68,72 L74,78 L76,76 V68 H32 Z"
+        android:fillColor="#FFFFFF" />
+
+    <!-- Камера изнутри чека — вырез цветом фона -->
+    <path
+        android:pathData="M40,38 A3,3 0 0 1 43,35 H49 L50.5,32 H57.5 L59,35 H65 A3,3 0 0 1 68,38 V50 A3,3 0 0 1 65,53 H43 A3,3 0 0 1 40,50 Z"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M54,40 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0"
+        android:fillColor="#000000"
+        android:fillAlpha="0.0" />
+
+    <!-- Столбики -->
+    <path
+        android:pathData="M42,60 H48 V71 H42 Z M52,54 H58 V71 H52 Z M62,61 H68 V71 H62 Z"
+        android:fillColor="#FFFFFF" />
+</vector>

@@ -1,0 +1,498 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 2,
+    "identityHash": "939afb333e0a162ff224d2eadd5d2d51",
+    "entities": [
+      {
+        "tableName": "receipts",
+        "createSql": "CREATE TABLE `receipts` (`id` TEXT NOT NULL, `storeName` TEXT NOT NULL, `storeInn` TEXT, `totalKopecks` INTEGER NOT NULL, `purchasedAt` INTEGER NOT NULL, `source` TEXT NOT NULL, `sourceRef` TEXT, `fiscalDrive` TEXT, `fiscalDoc` TEXT, `fiscalSign` TEXT, `fiscalKey` TEXT, `note` TEXT NOT NULL, `rawText` TEXT, `createdAt` INTEGER NOT NULL, `updatedAt` INTEGER NOT NULL, `deleted` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+        "columns": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "storeName",
+            "columnName": "storeName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "storeInn",
+            "columnName": "storeInn",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "totalKopecks",
+            "columnName": "totalKopecks",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "purchasedAt",
+            "columnName": "purchasedAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "source",
+            "columnName": "source",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sourceRef",
+            "columnName": "sourceRef",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "fiscalDrive",
+            "columnName": "fiscalDrive",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "fiscalDoc",
+            "columnName": "fiscalDoc",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "fiscalSign",
+            "columnName": "fiscalSign",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "fiscalKey",
+            "columnName": "fiscalKey",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "note",
+            "columnName": "note",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rawText",
+            "columnName": "rawText",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "createdAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAt",
+            "columnName": "updatedAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "deleted",
+            "columnName": "deleted",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "foreignKeys": [],
+        "indices": [
+          {
+            "name": "index_receipts_deleted",
+            "unique": false,
+            "columnNames": [
+              "deleted"
+            ],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_receipts_deleted` ON `receipts` (`deleted`)"
+          },
+          {
+            "name": "index_receipts_storeName",
+            "unique": false,
+            "columnNames": [
+              "storeName"
+            ],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_receipts_storeName` ON `receipts` (`storeName`)"
+          },
+          {
+            "name": "index_receipts_purchasedAt",
+            "unique": false,
+            "columnNames": [
+              "purchasedAt"
+            ],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_receipts_purchasedAt` ON `receipts` (`purchasedAt`)"
+          },
+          {
+            "name": "index_receipts_fiscalKey",
+            "unique": true,
+            "columnNames": [
+              "fiscalKey"
+            ],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_receipts_fiscalKey` ON `receipts` (`fiscalKey`)"
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "id"
+          ],
+          "autoGenerate": false
+        }
+      },
+      {
+        "tableName": "receipt_items",
+        "createSql": "CREATE TABLE `receipt_items` (`id` TEXT NOT NULL, `receiptId` TEXT NOT NULL, `name` TEXT NOT NULL, `rawName` TEXT NOT NULL, `quantityText` TEXT NOT NULL, `quantity` REAL NOT NULL, `priceKopecks` INTEGER NOT NULL, `sumKopecks` INTEGER NOT NULL, `categoryId` TEXT NOT NULL, `categorySource` TEXT NOT NULL, `position` INTEGER NOT NULL, PRIMARY KEY(`id`), FOREIGN KEY(`receiptId`) REFERENCES `receipts`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "columns": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "receiptId",
+            "columnName": "receiptId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "name",
+            "columnName": "name",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rawName",
+            "columnName": "rawName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "quantityText",
+            "columnName": "quantityText",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "quantity",
+            "columnName": "quantity",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "priceKopecks",
+            "columnName": "priceKopecks",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sumKopecks",
+            "columnName": "sumKopecks",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "categoryId",
+            "columnName": "categoryId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "categorySource",
+            "columnName": "categorySource",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "position",
+            "columnName": "position",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "receipts",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO_ACTION",
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ],
+        "indices": [
+          {
+            "name": "index_receipt_items_name",
+            "unique": false,
+            "columnNames": [
+              "name"
+            ],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_receipt_items_name` ON `receipt_items` (`name`)"
+          },
+          {
+            "name": "index_receipt_items_categoryId",
+            "unique": false,
+            "columnNames": [
+              "categoryId"
+            ],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_receipt_items_categoryId` ON `receipt_items` (`categoryId`)"
+          },
+          {
+            "name": "index_receipt_items_receiptId",
+            "unique": false,
+            "columnNames": [
+              "receiptId"
+            ],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_receipt_items_receiptId` ON `receipt_items` (`receiptId`)"
+          }
+        ]
+      },
+      {
+        "tableName": "operations",
+        "createSql": "CREATE TABLE `operations` (`id` TEXT NOT NULL, `packageName` TEXT NOT NULL, `bank` TEXT NOT NULL, `title` TEXT NOT NULL, `amountKopecks` INTEGER NOT NULL, `purchasedAt` INTEGER NOT NULL, `kind` TEXT NOT NULL, `hidden` INTEGER NOT NULL, `linkedReceiptId` TEXT, `fingerprint` TEXT NOT NULL, `rawText` TEXT NOT NULL, `createdAt` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+        "columns": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "packageName",
+            "columnName": "packageName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "bank",
+            "columnName": "bank",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "title",
+            "columnName": "title",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "amountKopecks",
+            "columnName": "amountKopecks",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "purchasedAt",
+            "columnName": "purchasedAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "kind",
+            "columnName": "kind",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "hidden",
+            "columnName": "hidden",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "linkedReceiptId",
+            "columnName": "linkedReceiptId",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "fingerprint",
+            "columnName": "fingerprint",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rawText",
+            "columnName": "rawText",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "createdAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "foreignKeys": [],
+        "indices": [
+          {
+            "name": "index_operations_fingerprint",
+            "unique": false,
+            "columnNames": [
+              "fingerprint"
+            ],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_operations_fingerprint` ON `operations` (`fingerprint`)"
+          },
+          {
+            "name": "index_operations_hidden",
+            "unique": false,
+            "columnNames": [
+              "hidden"
+            ],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_operations_hidden` ON `operations` (`hidden`)"
+          },
+          {
+            "name": "index_operations_linkedReceiptId",
+            "unique": false,
+            "columnNames": [
+              "linkedReceiptId"
+            ],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_operations_linkedReceiptId` ON `operations` (`linkedReceiptId`)"
+          },
+          {
+            "name": "index_operations_purchasedAt",
+            "unique": false,
+            "columnNames": [
+              "purchasedAt"
+            ],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_operations_purchasedAt` ON `operations` (`purchasedAt`)"
+          }
+        ]
+      },
+      {
+        "tableName": "product_categories",
+        "createSql": "CREATE TABLE `product_categories` (`id` TEXT NOT NULL, `title` TEXT NOT NULL, `emoji` TEXT NOT NULL, `position` INTEGER NOT NULL, `builtin` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+        "columns": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "title",
+            "columnName": "title",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "emoji",
+            "columnName": "emoji",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "position",
+            "columnName": "position",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "builtin",
+            "columnName": "builtin",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "foreignKeys": [],
+        "indices": []
+      },
+      {
+        "tableName": "product_memory",
+        "createSql": "CREATE TABLE `product_memory` (`key` TEXT NOT NULL, `categoryId` TEXT NOT NULL, `hits` INTEGER NOT NULL, `updatedAt` INTEGER NOT NULL, PRIMARY KEY(`key`))",
+        "columns": [
+          {
+            "fieldPath": "key",
+            "columnName": "key",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "categoryId",
+            "columnName": "categoryId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "hits",
+            "columnName": "hits",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAt",
+            "columnName": "updatedAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "foreignKeys": [],
+        "indices": [
+          {
+            "name": "index_product_memory_categoryId",
+            "unique": false,
+            "columnNames": [
+              "categoryId"
+            ],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_product_memory_categoryId` ON `product_memory` (`categoryId`)"
+          }
+        ]
+      },
+      {
+        "tableName": "store_category_rules",
+        "createSql": "CREATE TABLE `store_category_rules` (`key` TEXT NOT NULL, `categoryId` TEXT NOT NULL, `storeLabel` TEXT NOT NULL, `updatedAt` INTEGER NOT NULL, PRIMARY KEY(`key`))",
+        "columns": [
+          {
+            "fieldPath": "key",
+            "columnName": "key",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "categoryId",
+            "columnName": "categoryId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "storeLabel",
+            "columnName": "storeLabel",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAt",
+            "columnName": "updatedAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "foreignKeys": [],
+        "indices": [
+          {
+            "name": "index_store_category_rules_categoryId",
+            "unique": false,
+            "columnNames": [
+              "categoryId"
+            ],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_store_category_rules_categoryId` ON `store_category_rules` (`categoryId`)"
+          }
+        ]
+      }
+    ],
+    "views": [],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '939afb333e0a162ff224d2eadd5d2d51')"
+    ]
+  }
+}

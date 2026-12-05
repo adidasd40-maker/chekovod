@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Чековод</string>
+    <string name="widget_description_favorites">Чековод</string>
+    <string name="notification_listener_label">Чековод: операции из уведомлений банков</string>
+</resources>

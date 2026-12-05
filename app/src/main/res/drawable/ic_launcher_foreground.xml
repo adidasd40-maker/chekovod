@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Иконка «Чековода» для адаптивных лаунчеров (Android 8+).
+  Чек с фото и столбиками расходов: приложение превращает чек
+  в понятную картину трат. Фигура держится в центральных 60%,
+  чтобы маска лаунчера её не обрезала.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Чек: белый лист со скруглением; зигзаг снизу — отдельными треугольниками -->
+    <path
+        android:pathData="M37,26 H71 A5,5 0 0 1 76,31 V72 H37 A5,5 0 0 1 32,67 V31 A5,5 0 0 1 37,26 Z"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M32,72 L38,78 L44,72 L50,78 L56,72 L62,78 L68,72 L74,78 L76,76 V68 H32 Z"
+        android:fillColor="#FFFFFF" />
+    <!-- Прорези зигзага: цвет фона, чтобы получились зубцы -->
+    <path
+        android:pathData="M32,72 L38,78 L44,72 Z M44,72 L50,78 L56,72 Z M56,72 L62,78 L68,72 Z M68,72 L74,78 L76,76 V72 Z"
+        android:fillColor="#3D6650" />
+
+    <!-- Камера: корпус -->
+    <path
+        android:pathData="M40,38 A3,3 0 0 1 43,35 H49 L50.5,32 H57.5 L59,35 H65 A3,3 0 0 1 68,38 V50 A3,3 0 0 1 65,53 H43 A3,3 0 0 1 40,50 Z"
+        android:fillColor="#24513A" />
+    <!-- Объектив -->
+    <path
+        android:pathData="M54,40 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M54,40 m-2.4,0 a2.4,2.4 0 1,0 4.8,0 a2.4,2.4 0 1,0 -4.8,0"
+        android:fillColor="#24513A" />
+
+    <!-- Столбики расходов: продукты, транспорт, развлечения -->
+    <path
+        android:pathData="M42,60 A2,2 0 0 1 44,58 H46 A2,2 0 0 1 48,60 V71 H42 Z"
+        android:fillColor="#24513A" />
+    <path
+        android:pathData="M52,56 A2,2 0 0 1 54,54 H56 A2,2 0 0 1 58,56 V71 H52 Z"
+        android:fillColor="#A3D1B4" />
+    <path
+        android:pathData="M62,63 A2,2 0 0 1 64,61 H66 A2,2 0 0 1 68,63 V71 H62 Z"
+        android:fillColor="#24513A" />
+</vector>
